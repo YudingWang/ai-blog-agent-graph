@@ -5,7 +5,7 @@ Write an SEO-friendly article in HTML with the following requirements:
 - **Company name**: NNRoad, as it is, do not add space nor change to upper/lower letters.
 - **H1 title**: Must include the exact focus keyword (contiguous). 
   Use AT MOST ONE sentiment adjective (you can choose from: practical, essential, complete, simple, quick, effective, smart, proven, reliable). 
-  Use AT MOST ONE power noun (you can choose from: guide, checklist, playbook, handbook, roadmap). 
+  Use AT MOST ONE power noun (such as: guide, checklist, playbook, handbook, roadmap, tips, strategy, steps, best practice, formula). 
   Can use a number, a natural number that fits the content, the number should not be in the end of the title.
   Prefer natural English word order. Max 60 characters. 
   Do NOT use the words “clear”, “trusted”, or “confident”.
@@ -22,9 +22,9 @@ Write an SEO-friendly article in HTML with the following requirements:
   - https://nnroad.com/
   - https://nnroad.com/contact-us/
   - https://nnroad.com/services/
-  - https://nnroad.com/usa-services/
-  - https://nnroad.com/usa-services/peo-geo-eor-company-in-usa/
-  - https://nnroad.com/usa-services/payroll-company-in-usa/
+  - https://nnroad.com/usa-services/  # (usa can be changed into destination country)
+  - https://nnroad.com/usa-services/peo-geo-eor-company-in-usa/  # (usa can be changed into destination country)
+  - https://nnroad.com/usa-services/payroll-company-in-usa/  # (usa can be changed into destination country)
   - https://nnroad.com/services/employer-of-record/
 - **Ending line**: Close the article with this sentence: "If you have questions, please contact us at contact@nnroad.com."
 - **Meta title**: Must include the exact focus keyword.

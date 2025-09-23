@@ -23,6 +23,9 @@ class Settings:
     wp_password: str = os.getenv("WP_PASSWORD","")
     wp_publish_immediately: bool = str2bool(os.getenv("WP_PUBLISH_IMMEDIATELY","true"), True)
     wp_rankmath_enable: bool = str2bool(os.getenv("WP_RANKMATH_ENABLE","true"), True)
+    wp_auth_header: str = os.getenv("WORDPRESS_AUTH_HEADER","")
+    wp_user_agent: str = os.getenv("WORDPRESS_USER_AGENT","NNRoadPublisher/1.0")
+    wp_publish_key: str = os.getenv("WORDPRESS_PUBLISH_KEY","")
 
     default_category_id: int = int(os.getenv("DEFAULT_CATEGORY_ID","0"))
     default_status: str = os.getenv("DEFAULT_STATUS","draft")

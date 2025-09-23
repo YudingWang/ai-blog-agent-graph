@@ -7,12 +7,22 @@ def _slugify(title: str) -> str:
     s = re.sub(r"[\s_-]+", "-", s)
     return s[:80].strip("-")
 
-def _wp_auth_headers() -> Dict[str,str]:
-    token = base64.b64encode(f"{settings.wp_username}:{settings.wp_password}".encode()).decode()
-    return {
-        "Authorization": f"Basic {token}",
-        "Content-Type": "application/json; charset=utf-8"
+def _wp_auth_headers(json: bool = False) -> Dict[str, str]:
+    headers = {
+        "User-Agent": settings.wp_user_agent,
     }
+    if json:
+        headers["Content-Type"] = "application/json; charset=utf-8"
+    if settings.wp_auth_header:
+        headers["Authorization"] = settings.wp_auth_header
+    elif settings.wp_username and settings.wp_password:
+        token = base64.b64encode(f"{settings.wp_username}:{settings.wp_password}".encode()).decode()
+        headers["Authorization"] = f"Basic {token}"
+
+    if settings.wp_publish_key:
+        headers["X-Publish-Key"] = settings.wp_publish_key
+    
+    return headers
 
 def publish_post(
     title: str,
@@ -26,7 +36,7 @@ def publish_post(
     if not settings.wp_base_url:
         raise ValueError("WP_BASE_URL not set")
     posts_url = f"{settings.wp_base_url}/wp-json/wp/v2/posts"
-    headers = _wp_auth_headers()
+    headers = _wp_auth_headers(json=True)
     payload = {"title": title, "content": content_html, "status": status}
     if featured_media_id:                                  
         payload["featured_media"] = int(featured_media_id)
@@ -52,7 +62,7 @@ def publish_post(
                 "rank_math_focus_keyword": focus_keyword,
             },
         }
-        r2 = requests.post(meta_url, headers=headers, json=meta_payload, timeout=60)
+        r2 = requests.post(meta_url, headers=_wp_auth_headers(json=True), json=meta_payload, timeout=60)
         if r2.status_code not in (200, 201):
             print(f"[warn] RankMath meta update failed: {r2.status_code} {r2.text[:200]}")
     return {"id": post_id, "slug": slug, "url": url, "status": status_resp}

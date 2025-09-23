@@ -5,7 +5,7 @@ def load_keywords(path: str) -> List[str]:
     if not os.path.exists(path):
         return []
     kws = []
-    with open(path, newline="", encoding="utf-8") as f:
+    with open(path, newline="", encoding="utf-8-sig") as f:
         reader = csv.DictReader(f)
         for row in reader:
             kw = str(row.get("keyword","")).strip()
@@ -14,7 +14,8 @@ def load_keywords(path: str) -> List[str]:
     seen, res = set(), []
     for k in kws:
         if k not in seen:
-            seen.add(k); res.append(k)
+            res.append(k)
+            seen.add(k)
     return res
 
 def pick_first_keyword(kws: List[str]) -> str:
