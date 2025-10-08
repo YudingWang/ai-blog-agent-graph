@@ -7,7 +7,7 @@ The agent is configurable, allowing for dry runs (local HTML preview) and direct
 ## Features
  
 -   **Stateful Workflow**: Built with LangGraph for a reliable and observable process.
--   **Batch Processing**: Can process a list of keywords from a CSV file.
+-   **Batch Processing**: Can process a list of keywords from a CSV file. 
 -   **WordPress Integration**: Publishes articles directly to WordPress, including metadata for SEO plugins like RankMath.
 -   **Dry Run Mode**: Allows you to preview the generated HTML locally without publishing.
 -   **Extensible**: The adapter pattern makes it easy to swap out services (e.g., change LLM provider).
