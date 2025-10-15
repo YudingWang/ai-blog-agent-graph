@@ -1,5 +1,5 @@
 # AI Blog Agent (LangGraph Edition)
-
+ 
 This project is an automated agent designed to generate and publish blog articles based on a list of keywords. It uses the LangGraph library to create a robust, stateful workflow: **Pick Keyword → Generate Content → Publish to WordPress → Record Post**.
 
 The agent is configurable, allowing for dry runs (local HTML preview) and direct publishing to a WordPress site.
