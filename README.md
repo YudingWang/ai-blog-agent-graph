@@ -21,7 +21,7 @@ Follow these steps to set up and run the project on your local machine.
 First, clone the repository and navigate into the project directory.
 
 ```bash
-git clone https://github.com/YudingWang.git
+git clone https://github.com/YudingWang/ai-blog-agent-graph.git
 cd ai-blog-agent-graph
 ```
 
