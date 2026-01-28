@@ -4,7 +4,7 @@ This project is an automated agent designed to generate and publish blog article
 
 The agent is configurable, allowing for dry runs (local HTML preview) and direct publishing to a WordPress site.
 
-## Features 
+## Features  
  
 -   **Stateful Workflow**: Built with LangGraph for a reliable and observable process.
 -   **Batch Processing**: Can process a list of keywords from a CSV file. 
